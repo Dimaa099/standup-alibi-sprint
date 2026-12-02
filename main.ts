@@ -2,9 +2,9 @@
 // u-lively-coyote-81-standup-alibi-sprint-7a5a6101 (Node 22, standard library only).
 // The program writes one line (1-180 chars) to /output/entry.txt: the funniest
 // excuse for missing the morning standup meeting.
-// Deadpan smart-home voice: the front door updated its firmware overnight and
-// now only unlocks for people who attend standup — so the excuse is filed
-// from the hallway, outside, where the meeting cannot be joined.
+// Deadpan smart-home voice, revised: the doorbell camera filed its own owner
+// as a stranger and called the police — so the excuse is filed from outside,
+// where the meeting cannot be joined.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -16,11 +16,11 @@ import { join } from "node:path";
 const GATE_MIN_CHARS = 1;
 const GATE_MAX_CHARS = 180;
 
-// One line: concrete detail (front door firmware update), the surprising turn
-// (it only unlocks for standup attendees), and the payoff inside the sentence
-// (writing this from the hallway).
+// One line: concrete detail (doorbell camera filed its owner as a stranger),
+// the surprising turn (it called the police on him), and the payoff inside
+// the sentence (loitering outside his own standup).
 const ALIBI =
-  "My front door updated its firmware overnight and now only unlocks for people who attend standup, so I'm writing this from the hallway.";
+  "My doorbell camera filed me as a stranger this morning and called the police on me for loitering outside my own standup.";
 
 // Count code points, not UTF-16 units, as the scorer sees the text.
 function charCount(text: string): number {
@@ -29,13 +29,13 @@ function charCount(text: string): number {
 
 // Refuse to write an over-long or empty line rather than ship an
 // invalid entry: a gate failure would rank below every judged entry.
-// The alibi is exactly 134 chars: pin that length, so any future stray
+// The alibi is exactly 120 chars: pin that length, so any future stray
 // keystroke in the line fails loudly here instead of silently changing
 // the judged entry.
 function validateEntry(text: string): void {
   const chars = charCount(text);
-  if (chars !== 134) {
-    throw new Error(`Alibi is ${chars} chars; must be exactly 134.`);
+  if (chars !== 120) {
+    throw new Error(`Alibi is ${chars} chars; must be exactly 120.`);
   }
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
     throw new Error(`Alibi is ${chars} chars; gate is ${GATE_MIN_CHARS}-${GATE_MAX_CHARS}.`);

@@ -10,7 +10,7 @@ Entry for the [make.fun competition "Standup Alibi Sprint"](https://make.fun/bou
 missing the morning standup meeting — deadpan, with a concrete detail and
 the payoff inside the sentence:
 
-> My front door updated its firmware overnight and now only unlocks for people who attend standup, so I'm writing this from the hallway.
+> My doorbell camera filed me as a stranger this morning and called the police on me for loitering outside my own standup.
 
 Run it with Node 22+:
 
